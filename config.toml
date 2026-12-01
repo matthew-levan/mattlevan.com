@@ -1,0 +1,6 @@
+base_url = "https://mattlevan.com"
+title = "Matt LeVan"
+description = "Systems software: illumos, ZFS, bhyve, Rust, Zig."
+default_language = "en"
+generate_feeds = true
+feed_filenames = ["atom.xml"]
