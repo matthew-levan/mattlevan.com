@@ -1,6 +1,11 @@
 base_url = "https://mattlevan.com"
-title = "Matt LeVan"
+title = "Matthew LeVan"
 description = "Systems software: illumos, ZFS, bhyve, Rust, Zig."
 default_language = "en"
 generate_feeds = true
 feed_filenames = ["atom.xml"]
+taxonomies = [{ name = "tags", feed = false }]
+
+[markdown.highlighting]
+light_theme = "rose-pine-dawn"
+dark_theme = "ayu-mirage"

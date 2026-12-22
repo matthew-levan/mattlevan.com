@@ -4,6 +4,20 @@
 <article>
   <h1>{{ page.title }}</h1>
   {% if page.date %}<time datetime="{{ page.date }}">{{ page.date }}</time>{% endif %}
+  {% if page.taxonomies.tags %}
+  <p class="tags">
+    Tags:
+    {% for tag in page.taxonomies.tags %}
+    <a href="{{ get_taxonomy_url(kind='tags', name=tag) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
   {{ page.content | safe }}
 </article>
+{% if page.higher or page.lower %}
+<nav class="post-nav">
+  {% if page.higher %}<a href="{{ page.higher.permalink }}">&larr; {{ page.higher.title }}</a>{% endif %}
+  {% if page.lower %}<a href="{{ page.lower.permalink }}">{{ page.lower.title }} &rarr;</a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}
