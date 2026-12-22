@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
   <meta name="description" content="{{ config.description }}">
+  <link rel="icon" type="image/svg+xml" sizes="16x16" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="icon" type="image/svg+xml" sizes="32x32" href="{{ get_url(path='logo.svg') }}">
   <script>
     document.documentElement.dataset.theme =
       localStorage.getItem("theme") ||
@@ -21,6 +23,7 @@
       {% set tags = get_taxonomy(kind="tags") %}
       {% if tags.items %}<a href="{{ get_url(path='tags/') }}">Tags</a>{% endif %}
       <a href="{{ get_url(path='@/about.md') }}">About</a>
+      <a href="{{ get_url(path='atom.xml') }}">RSS</a>
       <button id="theme-toggle" type="button" aria-label="Toggle color scheme" title="Toggle color scheme">
         <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -29,13 +32,28 @@
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer>
-    <a href="{{ get_url(path='atom.xml') }}">Subscribe via RSS</a>
+    {{ load_data(path='static/logo.svg', format='plain') | safe }}
   </footer>
   <script>
+    const root = document.documentElement;
+    const smallIcon = {{ load_data(path='static/favicon.svg', format='plain') | json_encode() | safe }};
+    const largeIcon = document.querySelector("footer svg").cloneNode(true);
+    largeIcon.setAttribute("width", "32");
+    largeIcon.setAttribute("height", "32");
+    largeIcon.setAttribute("stroke-width", "3.2");
+
+    function updateFavicon() {
+      const color = root.dataset.theme === "dark" ? "white" : "black";
+      const url = svg => "data:image/svg+xml," + encodeURIComponent(svg.replaceAll("currentColor", color));
+      document.querySelector('link[sizes="16x16"]').href = url(smallIcon);
+      document.querySelector('link[sizes="32x32"]').href = url(largeIcon.outerHTML);
+    }
+    updateFavicon();
+
     document.getElementById("theme-toggle").addEventListener("click", () => {
-      const root = document.documentElement;
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
+      updateFavicon();
       localStorage.setItem("theme", next);
     });
   </script>
