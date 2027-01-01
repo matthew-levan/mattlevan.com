@@ -16,10 +16,10 @@
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
 </head>
 <body>
+  <header class="top-header">+</header>
   <header>
     <a href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
     <nav>
-      <a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a>
       {% set tags = get_taxonomy(kind="tags") %}
       {% if tags.items %}<a href="{{ get_url(path='tags/') }}">Tags</a>{% endif %}
       <a href="{{ get_url(path='@/about.md') }}">About</a>
